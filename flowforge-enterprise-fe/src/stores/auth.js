@@ -1,29 +1,31 @@
-import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { create } from 'zustand'
 import api from '../api'
 
-export const useAuthStore = defineStore('auth', () => {
-  const token = ref(localStorage.getItem('token') || '')
-  const user = ref(JSON.parse(localStorage.getItem('user') || 'null'))
+const useAuthStore = create((set, get) => ({
+  token: localStorage.getItem('token') || '',
+  user: JSON.parse(localStorage.getItem('user') || 'null'),
 
-  const isLoggedIn = computed(() => !!token.value)
-  const role = computed(() => user.value?.role)
+  get isLoggedIn() {
+    return !!get().token
+  },
 
-  async function login(username, password) {
+  get role() {
+    return get().user?.role
+  },
+
+  login: async (username, password) => {
     const { data } = await api.post('/api/auth/login', { username, password })
-    token.value = data.token
-    user.value = data.user
     localStorage.setItem('token', data.token)
     localStorage.setItem('user', JSON.stringify(data.user))
+    set({ token: data.token, user: data.user })
     return data
-  }
+  },
 
-  function logout() {
-    token.value = ''
-    user.value = null
+  logout: () => {
     localStorage.removeItem('token')
     localStorage.removeItem('user')
-  }
+    set({ token: '', user: null })
+  },
+}))
 
-  return { token, user, isLoggedIn, role, login, logout }
-})
+export default useAuthStore

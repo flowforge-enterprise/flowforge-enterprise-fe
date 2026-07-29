@@ -1,0 +1,36 @@
+.welcome {
+  color: #666;
+  margin-bottom: 32px;
+  font-size: 15px;
+}
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+.action-card {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 24px;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.action-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+.card-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+.card-label {
+  font-weight: 600;
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 6px;
+}
+.card-desc {
+  color: #999;
+  font-size: 13px;
+}

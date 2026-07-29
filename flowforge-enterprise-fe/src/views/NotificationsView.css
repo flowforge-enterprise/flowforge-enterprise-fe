@@ -1,0 +1,30 @@
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.notification-item {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 16px;
+  border-left: 4px solid #1890ff;
+}
+.channel-websocket { border-left-color: #52c41a; }
+.channel-email { border-left-color: #1890ff; }
+.channel-sms { border-left-color: #faad14; }
+.notif-message { font-size: 14px; color: #333; margin-bottom: 8px; }
+.notif-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #999; }
+.channel-tag {
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.channel-websocket { background: #f6ffed; color: #389e0d; }
+.channel-email { background: #f0f5ff; color: #1d39c4; }
+.channel-sms { background: #fffbe6; color: #d48806; }
+.empty { color: #999; font-size: 15px; margin-top: 40px; text-align: center; }
+.loading { color: #999; font-size: 15px; margin-top: 40px; text-align: center; }
+.error-msg { color: #ff4d4f; margin-top: 16px; }

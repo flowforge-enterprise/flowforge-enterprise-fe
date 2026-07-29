@@ -1,0 +1,82 @@
+.detail-content { display: flex; flex-direction: column; gap: 24px; }
+.detail-card {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 24px;
+}
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.detail-header h2 { margin: 0; font-size: 20px; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.detail-item { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.detail-label { font-size: 12px; color: #999; font-weight: 500; }
+.detail-section { margin-top: 20px; padding-top: 16px; border-top: 1px solid #f0f0f0; }
+.detail-section h4 { margin: 0 0 8px; color: #666; font-size: 14px; }
+.detail-section p { color: #333; font-size: 14px; line-height: 1.6; margin: 0; }
+.section h3 { margin: 0 0 12px; font-size: 16px; color: #333; }
+.approval-record {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 10px;
+}
+.record-header { display: flex; justify-content: space-between; align-items: center; }
+.record-comment { color: #666; font-size: 14px; margin: 8px 0 0; }
+.decision-tag {
+  padding: 2px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.decision-approved { background: #f6ffed; color: #389e0d; }
+.decision-rejected { background: #fff2f0; color: #cf1322; }
+.record-time { font-size: 12px; color: #999; }
+.status-tag {
+  padding: 2px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.status-pending { background: #fff7e6; color: #d48806; }
+.status-approved { background: #f6ffed; color: #389e0d; }
+.status-rejected { background: #fff2f0; color: #cf1322; }
+.priority-tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.priority-high { background: #fff2f0; color: #cf1322; }
+.priority-medium { background: #fff7e6; color: #d48806; }
+.priority-low { background: #f0f5ff; color: #1d39c4; }
+.audit-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: #fafafa;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.audit-action {
+  font-weight: 600;
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: #f0f5ff;
+  color: #1d39c4;
+}
+.audit-actor { color: #666; }
+.audit-time { color: #999; margin-left: auto; font-size: 12px; }
+.empty { color: #999; font-size: 15px; margin-top: 40px; text-align: center; }
+.loading { color: #999; font-size: 15px; margin-top: 40px; text-align: center; }
+.error-msg { color: #ff4d4f; margin-top: 16px; }
+.back-link { display: inline-block; margin-top: 20px; color: #1890ff; text-decoration: none; font-size: 14px; }
+.back-link:hover { text-decoration: underline; }
