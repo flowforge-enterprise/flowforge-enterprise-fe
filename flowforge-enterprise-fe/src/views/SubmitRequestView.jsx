@@ -1,23 +1,40 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 import api from '../api'
+import AIFormAssistant from '../components/AIFormAssistant'
+import AttachmentList from '../components/AttachmentList'
 import './SubmitRequestView.css'
 
 export default function SubmitRequestView() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const prefill = location.state?.prefill || {}
   const [form, setForm] = useState({
-    title: '',
-    description: '',
-    requestType: 'General Request',
-    priority: '',
+    title: prefill.title || '',
+    description: prefill.description || '',
+    requestType: prefill.requestType || 'General Request',
+    priority: prefill.priority || '',
+    approverId: prefill.approverId || '',
   })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
+  const [workflowId, setWorkflowId] = useState(null)
 
   const handleChange = (e) => {
     const { name, value } = e.target
     setForm((prev) => ({ ...prev, [name]: value }))
+  }
+
+  const handleAIApply = (suggestion) => {
+    setForm((prev) => ({
+      ...prev,
+      title: suggestion.title || prev.title,
+      description: suggestion.description || prev.description,
+      requestType: suggestion.requestType || prev.requestType,
+      priority: suggestion.priority || prev.priority,
+      approverId: suggestion.approverId || prev.approverId,
+    }))
   }
 
   const handleSubmit = async (e) => {
@@ -26,13 +43,15 @@ export default function SubmitRequestView() {
     setSuccess(false)
     setLoading(true)
     try {
-      await api.post('/api/workflows', { ...form })
+      const res = await api.post('/api/workflows', { ...form })
       setSuccess(true)
+      setWorkflowId(res.data.id)
       setForm({
         title: '',
         description: '',
         requestType: 'General Request',
         priority: '',
+        approverId: '',
       })
     } catch (err) {
       setError(err.response?.data?.message || 'Submission failed')
@@ -44,6 +63,7 @@ export default function SubmitRequestView() {
   return (
     <div className="page">
       <h1>Submit Request</h1>
+      <AIFormAssistant onApply={handleAIApply} />
       <form className="request-form" onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="title">Title <span className="required">*</span></label>
@@ -95,6 +115,17 @@ export default function SubmitRequestView() {
             </select>
           </div>
         </div>
+        <div className="form-group">
+          <label htmlFor="approverId">Approver</label>
+          <select
+            id="approverId"
+            name="approverId"
+            value={form.approverId}
+            onChange={handleChange}
+          >
+            <option value="">Select an approver (optional)</option>
+          </select>
+        </div>
         {success && <p className="success-msg">Request submitted successfully!</p>}
         {error && <p className="error-msg">{error}</p>}
         <button type="submit" className="btn-primary" disabled={loading}>
@@ -106,6 +137,7 @@ export default function SubmitRequestView() {
           </button>
         )}
       </form>
+      {success && workflowId && <AttachmentList workflowId={workflowId} />}
     </div>
   )
 }

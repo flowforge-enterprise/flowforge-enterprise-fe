@@ -34,3 +34,148 @@
   color: #999;
   font-size: 13px;
 }
+
+/* Statistics Section */
+.statistics-section {
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+}
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Trend Chart */
+.trend-section {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.trend-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+}
+
+.trend-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 200px;
+  gap: 8px;
+  padding: 16px 0;
+}
+
+.trend-bar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.trend-bar {
+  width: 100%;
+  max-width: 60px;
+  background: linear-gradient(180deg, #1890ff 0%, #69c0ff 100%);
+  border-radius: 4px 4px 0 0;
+  position: relative;
+  min-height: 20px;
+  transition: all 0.3s;
+}
+
+.trend-bar:hover {
+  background: linear-gradient(180deg, #096dd9 0%, #40a9ff 100%);
+}
+
+.trend-count {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 600;
+  color: #1890ff;
+}
+
+.trend-label {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+}
+
+/* Distribution Chart */
+.distribution-section {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.distribution-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+}
+
+.distribution-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.distribution-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.distribution-type {
+  min-width: 120px;
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+}
+
+.distribution-bar-wrapper {
+  flex: 1;
+  height: 24px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.distribution-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #1890ff 0%, #69c0ff 100%);
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.distribution-bar:hover {
+  background: linear-gradient(90deg, #096dd9 0%, #40a9ff 100%);
+}
+
+.distribution-count {
+  min-width: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1890ff;
+  text-align: right;
+}

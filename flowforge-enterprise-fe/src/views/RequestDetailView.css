@@ -80,3 +80,118 @@
 .error-msg { color: #ff4d4f; margin-top: 16px; }
 .back-link { display: inline-block; margin-top: 20px; color: #1890ff; text-decoration: none; font-size: 14px; }
 .back-link:hover { text-decoration: underline; }
+
+/* SLA Tags */
+.sla-tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.sla-overdue { background: #fff2f0; color: #cf1322; }
+.sla-urgent { background: #fff7e6; color: #d48806; }
+.sla-normal { background: #f6ffed; color: #389e0d; }
+
+/* Cancel Button */
+.btn-cancel {
+  margin-left: auto;
+  padding: 6px 16px;
+  background: #ff4d4f;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-cancel:disabled {
+  background: #ffccc7;
+  cursor: not-allowed;
+}
+.btn-cancel:hover:not(:disabled) {
+  background: #ff7875;
+}
+
+/* Approval Chain */
+.approval-chain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.approval-chain-step {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: #fafafa;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+}
+.approval-chain-step.step-approved {
+  background: #f6ffed;
+  border-color: #b7eb8f;
+}
+.approval-chain-step.step-rejected {
+  background: #fff2f0;
+  border-color: #ffccc7;
+}
+.approval-chain-step.step-current {
+  background: #e6f7ff;
+  border-color: #91d5ff;
+  border-width: 2px;
+}
+.step-number {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #1890ff;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.step-content {
+  flex: 1;
+}
+.step-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.step-approver {
+  font-weight: 500;
+  font-size: 14px;
+  color: #333;
+}
+.step-status {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+.step-status.status-pending { background: #f0f0f0; color: #666; }
+.step-status.status-approved { background: #f6ffed; color: #389e0d; }
+.step-status.status-rejected { background: #fff2f0; color: #cf1322; }
+.step-status.status-current { background: #e6f7ff; color: #1890ff; }
+.step-comment {
+  font-size: 13px;
+  color: #666;
+  margin: 4px 0;
+}
+.step-time {
+  font-size: 12px;
+  color: #999;
+}
+
+/* Correlation ID */
+.correlation-id {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #666;
+  background: #f5f5f5;
+  padding: 2px 6px;
+  border-radius: 3px;
+  word-break: break-all;
+}

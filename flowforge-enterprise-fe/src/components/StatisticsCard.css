@@ -1,0 +1,56 @@
+.statistics-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  transition: box-shadow 0.2s;
+}
+
+.statistics-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.statistics-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--card-color) 10%, transparent);
+  border-radius: 12px;
+  font-size: 24px;
+}
+
+.statistics-content {
+  flex: 1;
+}
+
+.statistics-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.2;
+}
+
+.statistics-title {
+  font-size: 13px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.statistics-trend {
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.statistics-trend.positive {
+  color: #52c41a;
+}
+
+.statistics-trend.negative {
+  color: #ff4d4f;
+}

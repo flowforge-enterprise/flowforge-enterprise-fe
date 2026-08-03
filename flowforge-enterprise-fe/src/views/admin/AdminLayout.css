@@ -1,0 +1,54 @@
+.admin-layout {
+  display: flex;
+  min-height: calc(100vh - 64px);
+  gap: 0;
+}
+
+.admin-sidebar {
+  width: 200px;
+  background: #001529;
+  color: #fff;
+  flex-shrink: 0;
+  border-radius: 8px 0 0 8px;
+}
+
+.admin-sidebar-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-sidebar-header h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+}
+
+.admin-nav-list {
+  list-style: none;
+  padding: 8px 0;
+}
+
+.admin-nav-list li a {
+  display: block;
+  padding: 10px 20px;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.2s;
+  border-right: 3px solid transparent;
+}
+
+.admin-nav-list li a:hover,
+.admin-nav-list li a.router-link-active {
+  color: #fff;
+  background: rgba(24, 144, 255, 0.2);
+  border-right-color: #1890ff;
+}
+
+.admin-content {
+  flex: 1;
+  padding: 24px;
+  min-width: 0;
+  background: #f0f2f5;
+}

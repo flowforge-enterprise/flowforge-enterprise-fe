@@ -1,0 +1,80 @@
+.audit-toolbar {
+  flex-wrap: wrap;
+}
+
+.date-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-range label {
+  font-size: 13px;
+  color: #666;
+}
+
+.date-input {
+  padding: 8px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+}
+
+.action-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.action-create {
+  background: #f6ffed;
+  color: #389e0d;
+}
+
+.action-update {
+  background: #f0f5ff;
+  color: #1d39c4;
+}
+
+.action-delete {
+  background: #fff2f0;
+  color: #cf1322;
+}
+
+.action-login {
+  background: #e6f7ff;
+  color: #096dd9;
+}
+
+.action-logout {
+  background: #fafafa;
+  color: #666;
+}
+
+.action-approve {
+  background: #f6ffed;
+  color: #389e0d;
+}
+
+.action-reject {
+  background: #fff7e6;
+  color: #d48806;
+}
+
+.details-cell {
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #666;
+}

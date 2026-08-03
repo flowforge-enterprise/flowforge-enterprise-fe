@@ -1,3 +1,27 @@
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.page-header h1 {
+  margin: 0;
+}
+.btn-mark-all {
+  padding: 8px 16px;
+  background: #f5f5f5;
+  color: #333;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-mark-all:hover {
+  background: #e8e8e8;
+  border-color: #1890ff;
+  color: #1890ff;
+}
 .notification-list {
   display: flex;
   flex-direction: column;
@@ -9,11 +33,34 @@
   border-radius: 8px;
   padding: 16px;
   border-left: 4px solid #1890ff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.notification-item.unread {
+  background: #f0f5ff;
+  border-left-color: #1890ff;
+}
+.notification-item:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 .channel-websocket { border-left-color: #52c41a; }
 .channel-email { border-left-color: #1890ff; }
 .channel-sms { border-left-color: #faad14; }
-.notif-message { font-size: 14px; color: #333; margin-bottom: 8px; }
+.notif-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1890ff;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.notif-message { font-size: 14px; color: #333; flex: 1; }
 .notif-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #999; }
 .channel-tag {
   padding: 1px 8px;
@@ -25,6 +72,19 @@
 .channel-websocket { background: #f6ffed; color: #389e0d; }
 .channel-email { background: #f0f5ff; color: #1d39c4; }
 .channel-sms { background: #fffbe6; color: #d48806; }
+.notif-time { color: #999; }
 .empty { color: #999; font-size: 15px; margin-top: 40px; text-align: center; }
 .loading { color: #999; font-size: 15px; margin-top: 40px; text-align: center; }
 .error-msg { color: #ff4d4f; margin-top: 16px; }
+.notif-badge {
+  display: inline-block;
+  background: #ff4d4f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 10px;
+  margin-left: 6px;
+  min-width: 18px;
+  text-align: center;
+}
